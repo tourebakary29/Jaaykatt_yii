@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaaykatt_yii · Votre boutique en ligne, les commandes sur WhatsApp</title>
+<meta name="description" content="Créez votre boutique en ligne en 2 minutes. Vos clients commandent depuis votre lien, la commande arrive sur votre WhatsApp. 14 jours gratuits, puis 10 $ par mois.">
+<link rel="icon" href="/assets/symbole.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+  body { background: var(--sable); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header.haut { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  header.haut nav { display: flex; gap: 6px; align-items: center; }
+  .lien-connexion { display: none; }
+
+  .hero { display: grid; gap: 40px; padding: 28px 0 56px; }
+  .hero h1 { font-size: 40px; margin-bottom: 16px; }
+  .hero h1 em { font-style: normal; color: var(--malachite); }
+  .hero .accroche { font-size: 18px; color: var(--encre-douce); max-width: 34em; margin-bottom: 24px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero .note { font-size: 14px; color: var(--encre-douce); margin-top: 14px; }
+
+  /* Téléphone de démonstration */
+  .telephone {
+    width: 300px; max-width: 100%; margin: 0 auto; background: var(--encre); border-radius: 38px; padding: 12px;
+  }
+  .ecran { background: var(--blanc); border-radius: 28px; overflow: hidden; height: 560px; display: flex; flex-direction: column; }
+  .ecran .tete { padding: 22px 16px 14px; border-bottom: 1px solid var(--ligne); display: flex; gap: 12px; align-items: center; }
+  .ecran .logo-b { width: 44px; height: 44px; border-radius: 10px; background: #8A3B12; color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .ecran .tete strong { display: block; font-size: 16px; letter-spacing: -0.02em; }
+  .ecran .tete small { color: var(--encre-douce); font-size: 12px; }
+  .ecran .cats { display: flex; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--ligne); }
+  .ecran .cats span { font-size: 12px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--ligne-forte); border-radius: 999px; }
+  .ecran .cats span.actif { background: #8A3B12; border-color: #8A3B12; color: #fff; }
+  .ecran .liste { flex: 1; overflow: hidden; padding: 6px 16px; }
+  .ecran .art { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--ligne); }
+  .ecran .art .ph { width: 54px; height: 54px; border-radius: 10px; flex: none; }
+  .ecran .art div { flex: 1; min-width: 0; }
+  .ecran .art b { display: block; font-size: 14px; font-weight: 600; }
+  .ecran .art i { font-style: normal; font-size: 13px; color: var(--encre-douce); }
+  .ecran .art .plus { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--ligne-forte); display: grid; place-items: center; font-weight: 700; flex: none; }
+  .ecran .panier { margin: 12px; background: #8A3B12; color: #fff; border-radius: 12px; padding: 13px 14px; display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; }
+
+  section.bloc { padding: 56px 0; border-top: 1px solid var(--ligne); }
+  section.bloc h2 { font-size: 30px; margin-bottom: 28px; max-width: 18em; }
+  .etapes { display: grid; gap: 14px; counter-reset: e; }
+  .etape { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--rayon-grand); padding: 22px; }
+  .etape .num { font-family: var(--mono); font-size: 14px; color: var(--malachite); display: block; margin-bottom: 10px; }
+  .etape h3 { font-size: 20px; margin-bottom: 6px; }
+  .etape p { margin: 0; color: var(--encre-douce); }
+
+  .prix { display: grid; gap: 20px; }
+  .carte-prix { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--rayon-grand); padding: 28px; }
+  .carte-prix .montant { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .carte-prix .montant small { font-size: 18px; font-weight: 400; color: var(--encre-douce); letter-spacing: 0; }
+  .carte-prix ul { list-style: none; padding: 0; margin: 22px 0 26px; }
+  .carte-prix li { padding: 10px 0 10px 26px; border-top: 1px solid var(--ligne); position: relative; }
+  .carte-prix li::before { content: ''; position: absolute; left: 2px; top: 18px; width: 10px; height: 6px; border-left: 2px solid var(--malachite); border-bottom: 2px solid var(--malachite); transform: rotate(-45deg); }
+  .argent { background: var(--encre); color: var(--sable); border-radius: var(--rayon-grand); padding: 28px; }
+  .argent h3 { font-size: 24px; color: var(--blanc); }
+  .argent p { color: #CFC7BC; margin: 0; }
+  .argent .trait { width: 40px; height: 4px; background: var(--safran); border-radius: 2px; margin-bottom: 18px; }
+
+  .faq details { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--rayon); margin-bottom: 10px; }
+  .faq summary { cursor: pointer; padding: 16px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; font-weight: 700; color: var(--malachite); }
+  .faq details[open] summary::after { content: '\2212'; }
+  .faq details p { padding: 0 18px 16px; margin: 0; color: var(--encre-douce); }
+
+  .final { text-align: center; padding: 64px 0; border-top: 1px solid var(--ligne); }
+  .final h2 { font-size: 32px; margin: 0 auto 20px; max-width: 16em; }
+  footer { border-top: 1px solid var(--ligne); padding: 24px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--encre-douce); }
+
+  @media (min-width: 720px) {
+    .lien-connexion { display: inline-flex; }
+    .hero h1 { font-size: 58px; }
+    .etapes { grid-template-columns: repeat(3, 1fr); }
+    .prix { grid-template-columns: 1.2fr 1fr; align-items: start; }
+  }
+  @media (min-width: 960px) {
+    .hero { grid-template-columns: 1.15fr .85fr; align-items: center; padding: 48px 0 80px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="haut">
+    <a class="marque" href="/"><img src="/assets/symbole.svg" alt=""><span>Jaaykatt_yii</span></a>
+    <nav>
+      <a class="btn btn-texte lien-connexion" href="/app.html">Se connecter</a>
+      <a class="btn btn-action btn-petit" href="/app.html?inscription=1">Créer ma boutique</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Votre boutique en ligne. <em>Les commandes arrivent sur WhatsApp.</em></h1>
+      <p class="accroche">Mettez vos produits avec la photo et le prix, partagez votre lien. Vos clients choisissent, et vous recevez la commande sur WhatsApp avec un numéro et le total juste.</p>
+      <div class="actions">
+        <a class="btn btn-action" href="/app.html?inscription=1">Créer ma boutique</a>
+        <a class="btn btn-ligne" href="#comment">Comment ça marche</a>
+      </div>
+      <p class="note">14 jours gratuits. Sans carte bancaire.</p>
+    </div>
+
+    <div class="telephone" aria-label="Exemple de boutique sur un téléphone">
+      <div class="ecran">
+        <div class="tete">
+          <div class="logo-b" aria-hidden="true">MA</div>
+          <div><strong>Pâtisserie Mama Aline</strong><small>Goma · Himbi</small></div>
+        </div>
+        <div class="cats"><span class="actif">Gâteaux</span><span>Pains</span><span>Boissons</span></div>
+        <div class="liste">
+          <div class="art"><span class="ph" style="background:#E7C79A"></span><div><b>Gâteau au chocolat</b><i>25&#8239;000&nbsp;FC</i></div><span class="plus">+</span></div>
+          <div class="art"><span class="ph" style="background:#F0DDB8"></span><div><b>Croissants (6)</b><i>9&#8239;000&nbsp;FC</i></div><span class="plus">+</span></div>
+          <div class="art"><span class="ph" style="background:#D9A86C"></span><div><b>Pain au lait</b><i>2&#8239;000&nbsp;FC</i></div><span class="plus">+</span></div>
+          <div class="art"><span class="ph" style="background:#C98A5A"></span><div><b>Beignets (10)</b><i>5&#8239;000&nbsp;FC</i></div><span class="plus">+</span></div>
+          <div class="art"><span class="ph" style="background:#EBD3A6"></span><div><b>Gâteau d'anniversaire</b><i>60&#8239;000&nbsp;FC</i></div><span class="plus">+</span></div>
+        </div>
+        <div class="panier"><span>Commander sur WhatsApp · 3</span><span>36&#8239;000&nbsp;FC</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="comment">
+    <h2>Trois étapes, et vous vendez en ligne.</h2>
+    <div class="etapes">
+      <div class="etape"><span class="num">01</span><h3>Créez votre boutique</h3><p>Le nom, votre numéro WhatsApp et votre monnaie. Deux minutes, pas plus.</p></div>
+      <div class="etape"><span class="num">02</span><h3>Ajoutez vos produits</h3><p>Une photo prise avec votre téléphone, un nom, un prix. Vous changez tout quand vous voulez.</p></div>
+      <div class="etape"><span class="num">03</span><h3>Partagez votre lien</h3><p>Dans vos statuts, vos groupes, sur un papier au comptoir. Les commandes arrivent sur WhatsApp.</p></div>
+    </div>
+  </section>
+
+  <section class="bloc" id="prix">
+    <h2>Un seul prix, simple.</h2>
+    <div class="prix">
+      <div class="carte-prix">
+        <div class="montant">10&nbsp;$ <small>par mois</small></div>
+        <ul>
+          <li>14 jours gratuits pour essayer</li>
+          <li>Pas de carte bancaire demandée</li>
+          <li>Produits et commandes sans limite</li>
+          <li>Votre lien et votre QR code pour le comptoir</li>
+          <li>Tableau de bord avec vos ventes du jour</li>
+        </ul>
+        <a class="btn btn-action btn-large" href="/app.html?inscription=1">Créer ma boutique</a>
+      </div>
+      <div class="argent">
+        <div class="trait"></div>
+        <h3>On ne touche jamais votre argent.</h3>
+        <p>Vos clients vous paient directement, comme d'habitude : en espèces, par Mobile Money ou à la livraison. Jaaykatt_yii vous envoie la commande, c'est tout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc faq" id="faq">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Mes clients doivent-ils installer quelque chose ?</summary><p>Non. Ils ouvrent votre lien dans leur téléphone, choisissent, et la commande part sur WhatsApp.</p></details>
+    <details><summary>Comment je paie l'abonnement ?</summary><p>Après les 14 jours, vous appuyez sur « Payer mon abonnement » : WhatsApp s'ouvre et on s'arrange ensemble pour le paiement.</p></details>
+    <details><summary>Dans quelle monnaie je vends ?</summary><p>Vous choisissez : franc congolais, dollar, franc CFA, shilling, franc rwandais, burundais, naira, cedi.</p></details>
+    <details><summary>Et si j'arrête ?</summary><p>Vous arrêtez quand vous voulez. Pas d'engagement, rien à payer en plus.</p></details>
+    <details><summary>Ça marche pour un restaurant ou une pharmacie ?</summary><p>Oui. Boutique, restaurant, pâtisserie, pharmacie, quincaillerie : si vous vendez quelque chose, ça marche.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Votre boutique peut être en ligne avant ce soir.</h2>
+    <a class="btn btn-action" href="/app.html?inscription=1">Créer ma boutique</a>
+  </section>
+
+  <footer>
+    <a class="marque" href="/"><img src="/assets/symbole.svg" alt="" style="width:28px;height:28px"><span style="font-size:16px">Jaaykatt_yii</span></a>
+    <span>Fait pour les commerçants d'Afrique.</span>
+  </footer>
+</div>
+</body>
+</html>

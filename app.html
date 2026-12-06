@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace · Jaaykatt_yii</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/symbole.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+<!-- ===== CHARGEMENT ===== -->
+<div id="vue-chargement" class="plein-centre"><p class="discret">Chargement…</p></div>
+
+<!-- ===== CONNEXION / INSCRIPTION ===== -->
+<div id="vue-auth" class="vue-auth cache">
+  <a class="marque" href="/"><img src="/assets/symbole.svg" alt=""><span>Jaaykatt_yii</span></a>
+
+  <div class="carte auth-carte" id="bloc-connexion">
+    <div class="onglets" role="tablist">
+      <button type="button" role="tab" id="onglet-connexion" class="actif" aria-selected="true">Se connecter</button>
+      <button type="button" role="tab" id="onglet-inscription" aria-selected="false">Créer un compte</button>
+    </div>
+    <form id="form-auth" novalidate>
+      <h1 id="titre-auth">Content de vous revoir</h1>
+      <div class="champ"><label for="a-email">E-mail</label><input id="a-email" type="email" autocomplete="email" required></div>
+      <div class="champ"><label for="a-mdp">Mot de passe</label><input id="a-mdp" type="password" autocomplete="current-password" minlength="8" required>
+        <p class="aide cache" id="aide-mdp">8 caractères au moins.</p></div>
+      <p class="erreur cache" id="erreur-auth" role="alert"></p>
+      <button class="btn btn-action btn-large" type="submit" id="btn-auth">Se connecter</button>
+      <button class="btn btn-texte btn-large" type="button" id="lien-oubli" style="margin-top:8px">Mot de passe oublié ?</button>
+    </form>
+  </div>
+
+  <div class="carte auth-carte cache" id="bloc-oubli">
+    <form id="form-oubli" novalidate>
+      <h1>Mot de passe oublié</h1>
+      <p class="discret">Écrivez votre e-mail. Vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+      <div class="champ"><label for="o-email">E-mail</label><input id="o-email" type="email" autocomplete="email" required></div>
+      <p class="erreur cache" id="erreur-oubli" role="alert"></p>
+      <button class="btn btn-action btn-large" type="submit">Envoyer le lien</button>
+      <button class="btn btn-texte btn-large" type="button" id="retour-connexion" style="margin-top:8px">Retour</button>
+    </form>
+  </div>
+
+  <div class="carte auth-carte cache" id="bloc-nouveau-mdp">
+    <form id="form-nouveau-mdp" novalidate>
+      <h1>Nouveau mot de passe</h1>
+      <div class="champ"><label for="n-mdp">Nouveau mot de passe</label><input id="n-mdp" type="password" autocomplete="new-password" minlength="8" required><p class="aide">8 caractères au moins.</p></div>
+      <p class="erreur cache" id="erreur-nouveau" role="alert"></p>
+      <button class="btn btn-action btn-large" type="submit">Enregistrer</button>
+    </form>
+  </div>
+
+  <div class="carte auth-carte cache" id="bloc-message">
+    <h1 id="message-titre"></h1>
+    <p class="discret" id="message-texte"></p>
+    <button class="btn btn-ligne btn-large" type="button" id="message-retour">Retour à la connexion</button>
+  </div>
+</div>
+
+<!-- ===== ASSISTANT : PREMIÈRE BOUTIQUE ===== -->
+<div id="vue-assistant" class="vue-auth cache">
+  <a class="marque" href="/"><img src="/assets/symbole.svg" alt=""><span>Jaaykatt_yii</span></a>
+  <div class="carte auth-carte">
+    <form id="form-assistant" novalidate>
+      <h1>Votre boutique</h1>
+      <p class="discret">Trois informations, et votre boutique est en ligne.</p>
+      <div class="champ"><label for="s-nom">Nom de la boutique</label><input id="s-nom" type="text" maxlength="80" placeholder="Ex. Pâtisserie Mama Aline" required>
+        <p class="aide">Votre lien : <span class="mono" id="s-lien"></span> <button type="button" class="btn-texte lien-modifier" id="s-modifier-slug">Modifier</button></p>
+        <div class="cache" id="s-slug-zone" style="margin-top:8px"><label for="s-slug" class="sr">Adresse du lien</label><input id="s-slug" type="text" maxlength="30" autocapitalize="off" spellcheck="false"><p class="aide">Minuscules, chiffres et tirets. 3 à 30 caractères.</p></div>
+      </div>
+      <div class="champ"><label for="s-whatsapp">Numéro WhatsApp</label><input id="s-whatsapp" type="tel" maxlength="20" placeholder="+243 971 000 000" required>
+        <p class="aide">Avec l'indicatif du pays. C'est là qu'arriveront les commandes.</p></div>
+      <div class="champ"><label for="s-devise">Monnaie</label><select id="s-devise"></select></div>
+      <p class="erreur cache" id="erreur-assistant" role="alert"></p>
+      <button class="btn btn-action btn-large" type="submit" id="btn-assistant">Créer ma boutique</button>
+      <button class="btn btn-texte btn-large" type="button" data-deconnexion style="margin-top:8px">Se déconnecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== TABLEAU DE BORD ===== -->
+<div id="vue-tableau" class="tableau cache">
+  <aside class="menu">
+    <a class="marque" href="/"><img src="/assets/symbole.svg" alt=""><span>Jaaykatt_yii</span></a>
+    <nav aria-label="Menu">
+      <button type="button" data-section="apercu" class="actif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg><span>Accueil</span></button>
+      <button type="button" data-section="commandes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Commandes</span><b class="badge cache" id="badge-nouvelles"></b></button>
+      <button type="button" data-section="produits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Produits</span></button>
+      <button type="button" data-section="boutique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16l-1-5H5zM5 10v10h14V10M10 20v-5h4v5"/></svg><span>Boutique</span></button>
+      <button type="button" data-section="abonnement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Abonnement</span></button>
+    </nav>
+    <button type="button" class="btn btn-texte deconnexion-menu" data-deconnexion>Se déconnecter</button>
+  </aside>
+
+  <main class="contenu-tableau">
+    <div class="bandeau-essai cache" id="bandeau-essai"></div>
+
+    <!-- Vue d'ensemble -->
+    <section id="section-apercu" class="section">
+      <div class="titre-section"><h1 id="bonjour">Aujourd'hui</h1><a class="btn btn-ligne btn-petit" id="voir-vitrine" target="_blank" rel="noopener">Voir ma boutique</a></div>
+      <div class="chiffres-cles">
+        <div class="carte stat"><span class="discret petit">Commandes du jour</span><strong class="chiffres" id="stat-commandes">0</strong></div>
+        <div class="carte stat"><span class="discret petit">Ventes du jour</span><strong class="chiffres" id="stat-ventes">0</strong></div>
+        <div class="carte stat"><span class="discret petit">Panier moyen</span><strong class="chiffres" id="stat-panier">0</strong></div>
+      </div>
+      <div class="carte"><h2 class="h-carte">Ventes des 7 derniers jours</h2><div id="graphique"></div></div>
+      <div class="carte"><div class="titre-carte"><h2 class="h-carte">Dernières commandes</h2><button type="button" class="btn btn-texte btn-petit" data-aller="commandes">Tout voir</button></div><div id="dernieres"></div></div>
+      <div class="carte demarrage cache" id="demarrage">
+        <h2 class="h-carte">Pour bien démarrer</h2>
+        <ol><li>Ajoutez vos produits avec une photo et un prix.</li><li>Choisissez vos couleurs dans « Boutique ».</li><li>Partagez votre lien dans vos statuts WhatsApp.</li></ol>
+        <button type="button" class="btn btn-action" data-aller="produits">Ajouter un produit</button>
+      </div>
+    </section>
+
+    <!-- Commandes -->
+    <section id="section-commandes" class="section cache">
+      <div class="titre-section"><h1>Commandes</h1></div>
+      <div class="filtres" id="filtres-commandes" role="group" aria-label="Filtrer par statut"></div>
+      <div id="liste-commandes"></div>
+    </section>
+
+    <!-- Produits -->
+    <section id="section-produits" class="section cache">
+      <div class="titre-section"><h1>Produits</h1><button type="button" class="btn btn-action btn-petit" id="ajouter-produit">Ajouter un produit</button></div>
+      <div id="liste-produits"></div>
+    </section>
+
+    <!-- Ma boutique -->
+    <section id="section-boutique" class="section cache">
+      <div class="titre-section"><h1>Ma boutique</h1></div>
+      <div class="carte lien-boutique">
+        <h2 class="h-carte">Votre lien</h2>
+        <p class="mono lien-texte" id="lien-vitrine"></p>
+        <div class="boutons-lien">
+          <button type="button" class="btn btn-action btn-petit" id="copier-lien">Copier</button>
+          <a class="btn btn-ligne btn-petit" id="partager-lien" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+          <button type="button" class="btn btn-ligne btn-petit" id="imprimer-qr">Imprimer le QR code</button>
+        </div>
+        <div class="zone-qr" id="zone-qr">
+          <img id="image-qr" alt="QR code de la boutique">
+          <div><strong id="qr-nom"></strong><p class="discret petit">Scannez pour commander</p><p class="mono petit" id="qr-lien"></p></div>
+        </div>
+      </div>
+
+      <div class="grille-boutique">
+        <form id="form-boutique" class="carte" novalidate>
+          <div class="champ"><label for="b-nom">Nom</label><input id="b-nom" type="text" maxlength="80" required></div>
+          <div class="champ"><label for="b-description">Description</label><textarea id="b-description" maxlength="500" placeholder="Ce que vous vendez, vos horaires, la livraison…"></textarea></div>
+          <div class="champ"><label for="b-ville">Ville et quartier</label><input id="b-ville" type="text" maxlength="80" placeholder="Ex. Lubumbashi · Kenya"></div>
+          <div class="champ"><label for="b-whatsapp">Numéro WhatsApp</label><input id="b-whatsapp" type="tel" maxlength="20" required></div>
+          <div class="champ"><label for="b-devise">Monnaie</label><select id="b-devise"></select></div>
+          <div class="champ"><label for="b-logo">Logo</label>
+            <div class="ligne-logo"><img id="b-logo-apercu" class="logo-apercu cache" alt=""><input id="b-logo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+            <button type="button" class="btn btn-texte btn-petit cache" id="b-logo-retirer">Retirer le logo</button>
+          </div>
+          <fieldset class="champ"><legend>Couleur</legend><div class="couleurs" id="b-couleurs"></div></fieldset>
+          <fieldset class="champ"><legend>Fond</legend>
+            <div class="choix-mode">
+              <label><input type="radio" name="b-mode" value="clair"> Clair</label>
+              <label><input type="radio" name="b-mode" value="sombre"> Sombre</label>
+            </div>
+          </fieldset>
+          <p class="erreur cache" id="erreur-boutique" role="alert"></p>
+          <button class="btn btn-action btn-large" type="submit" id="btn-boutique">Enregistrer</button>
+        </form>
+
+        <div class="apercu-colonne">
+          <p class="petit discret" style="margin-bottom:8px">Aperçu</p>
+          <div class="mini-tel" id="apercu">
+            <div class="mini-ecran">
+              <div class="mini-tete"><div class="mini-logo" id="ap-logo"></div><div><strong id="ap-nom"></strong><small id="ap-ville"></small></div></div>
+              <div class="mini-cats"><span class="actif">Tout</span><span>Catégorie</span></div>
+              <div id="ap-produits"></div>
+              <div class="mini-bouton" id="ap-bouton">Commander sur WhatsApp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abonnement -->
+    <section id="section-abonnement" class="section cache">
+      <div class="titre-section"><h1>Abonnement</h1></div>
+      <div class="carte abonnement">
+        <p class="discret petit" id="abo-etat-titre">Essai gratuit</p>
+        <p class="abo-jours chiffres" id="abo-jours"></p>
+        <p id="abo-texte"></p>
+        <div class="abo-prix"><strong>10&nbsp;$</strong> par mois</div>
+        <a class="btn btn-action btn-large" id="payer-abonnement" target="_blank" rel="noopener">Payer mon abonnement</a>
+        <p class="petit discret" style="margin-top:12px">WhatsApp s'ouvre avec un message prêt. On vous répond pour le paiement. Rien n'est payé en ligne.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Fenêtre produit -->
+<div class="fenetre cache" id="fenetre-produit" role="dialog" aria-modal="true" aria-labelledby="titre-produit">
+  <form class="fenetre-contenu" id="form-produit" novalidate>
+    <h2 id="titre-produit">Ajouter un produit</h2>
+    <div class="champ"><label for="p-photo">Photo</label>
+      <div class="ligne-logo"><img id="p-photo-apercu" class="photo-apercu cache" alt=""><input id="p-photo" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+    <div class="champ"><label for="p-nom">Nom</label><input id="p-nom" type="text" maxlength="120" required></div>
+    <div class="champ"><label for="p-prix">Prix <span class="discret" id="p-devise"></span></label><input id="p-prix" type="text" inputmode="numeric" maxlength="13" placeholder="Ex. 25000" required>
+      <p class="aide">Sans virgule ni point. Ex. 25000</p></div>
+    <div class="champ"><label for="p-categorie">Catégorie (facultatif)</label><input id="p-categorie" type="text" maxlength="60" list="liste-categories" placeholder="Ex. Gâteaux"><datalist id="liste-categories"></datalist></div>
+    <div class="champ"><label for="p-description">Description (facultatif)</label><textarea id="p-description" maxlength="500"></textarea></div>
+    <label class="case"><input type="checkbox" id="p-actif" checked> Visible dans la boutique</label>
+    <p class="erreur cache" id="erreur-produit" role="alert"></p>
+    <div class="boutons-fenetre">
+      <button type="button" class="btn btn-ligne" id="annuler-produit">Annuler</button>
+      <button type="submit" class="btn btn-action" id="btn-produit">Enregistrer</button>
+    </div>
+    <button type="button" class="btn btn-texte btn-large supprimer cache" id="supprimer-produit">Supprimer ce produit</button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/commun.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

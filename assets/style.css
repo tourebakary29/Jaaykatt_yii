@@ -1,0 +1,102 @@
+/* Jaaykatt_yii — styles communs */
+:root {
+  --malachite: #0B6B4F;
+  --malachite-fonce: #08523C;
+  --safran: #F2A93B;
+  --encre: #14110F;
+  --encre-douce: #5B544D;
+  --sable: #F6F1E9;
+  --sable-fonce: #ECE4D7;
+  --blanc: #FFFFFF;
+  --ligne: rgba(20, 17, 15, 0.12);
+  --ligne-forte: rgba(20, 17, 15, 0.22);
+  --rouge: #B3261E;
+  --rayon: 12px;
+  --rayon-petit: 10px;
+  --rayon-grand: 14px;
+  --police: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--encre);
+  background: var(--blanc);
+  font-variant-numeric: tabular-nums;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--malachite); text-underline-offset: 3px; }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.12; margin: 0 0 .5em; }
+h3, h4 { font-weight: 700; }
+p { margin: 0 0 1em; }
+.mono { font-family: var(--mono); font-weight: 500; letter-spacing: 0.02em; }
+.chiffres { font-variant-numeric: tabular-nums; }
+.discret { color: var(--encre-douce); }
+.petit { font-size: 14px; }
+.cache { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Boutons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px;
+  font: 600 16px/1 var(--police);
+  border-radius: var(--rayon); border: 1px solid transparent;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.btn-action { background: var(--malachite); color: var(--blanc); }
+.btn-action:hover { background: var(--malachite-fonce); }
+.btn-ligne { background: var(--blanc); color: var(--encre); border-color: var(--ligne-forte); }
+.btn-ligne:hover { border-color: var(--encre); }
+.btn-texte { background: none; color: var(--malachite); padding: 0 8px; }
+.btn-petit { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.btn-large { width: 100%; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--safran); outline-offset: 2px;
+}
+
+/* Formulaires */
+label { display: block; font-weight: 600; font-size: 15px; margin: 0 0 6px; }
+.champ { margin-bottom: 16px; }
+.aide { font-size: 13px; color: var(--encre-douce); margin-top: 6px; }
+input[type=text], input[type=email], input[type=password], input[type=tel], input[type=number], input[type=search], select, textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  font: 400 16px/1.3 var(--police); color: var(--encre);
+  background: var(--blanc); border: 1px solid var(--ligne-forte); border-radius: var(--rayon-petit);
+  font-variant-numeric: tabular-nums;
+}
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: var(--malachite); outline: none; }
+.erreur { color: var(--rouge); font-size: 14px; margin: 8px 0 0; }
+
+/* Cartes */
+.carte { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--rayon-grand); padding: 20px; }
+
+/* Marque */
+.marque { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
+.marque img { width: 36px; height: 36px; }
+.marque span { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+
+/* Pastilles de statut */
+.statut { display: inline-block; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--ligne-forte); }
+.statut-nouvelle { background: #FDF0DA; border-color: #E9C98F; color: #6B4A10; }
+.statut-en_preparation { background: #E6F1EC; border-color: #A9CFBF; color: var(--malachite-fonce); }
+.statut-livree { background: var(--sable); color: var(--encre-douce); }
+.statut-annulee { background: #FBEAE9; border-color: #E9B4B0; color: var(--rouge); }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 20px);
+  background: var(--encre); color: var(--blanc); padding: 12px 18px; border-radius: var(--rayon);
+  font-weight: 600; font-size: 15px; opacity: 0; transition: .25s; z-index: 1000; max-width: calc(100% - 32px);
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+.toast-erreur { background: var(--rouge); }
