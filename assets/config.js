@@ -3,7 +3,7 @@
 window.JK_CONFIG = {
   supabaseUrl: 'https://sqfgdzrwuxordfypfyij.supabase.co',
   supabaseKey: 'sb_publishable_DfRcPew-JVpafuVz4nJqmw_WTwiYBHJ',
-  whatsappAbonnement: '243971601855',
+  whatsappAbonnement: '221781374017',
   prixMensuel: 10,
   joursEssai: 14
 };
